@@ -1,0 +1,8 @@
+{
+  "name": "campusfest-growth-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RISA Growth APM assignment, Challenge A: attendee growth command centre with an embedded AI analyst.",
+  "engines": { "node": ">=18" }
+}

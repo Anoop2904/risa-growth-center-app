@@ -1,0 +1,67 @@
+<title>CampusFest Growth Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>:root{color-scheme:light}body{background:#F3F6FA;color:#0E1B2E}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="logo">CF</span><div><b>Growth Center</b><small>CampusFest · attendee growth</small></div></div>
+    <nav id="nav">
+      <a data-tab="overview" class="on">Overview</a>
+      <a data-tab="campaigns">Campaigns</a>
+      <a data-tab="diagnose">Diagnose</a>
+      <a data-tab="decide">Decide</a>
+      <a data-tab="tasks">Tasks <span id="nav-tasks" class="pill"></span></a>
+      <a data-tab="data">Data &amp; targets</a>
+      <a data-tab="plan">2026 Bengaluru plan</a>
+    </nav>
+    <div class="side-foot">
+      <div id="persist" class="muted"></div>
+      <div class="muted">Built for the RISA Growth APM assignment · Anoop Kumar Singh, IIT Kharagpur</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <h1 id="title">Overview</h1>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="controls">
+        <label class="asof">Data as of <input type="date" id="asof"></label>
+        <span id="srcbadge" class="badge"></span>
+        <button class="btn primary" id="open-chat">Ask the AI analyst</button>
+      </div>
+    </header>
+    <div id="phase" class="phase"></div>
+    <section id="view"></section>
+  </main>
+
+  <aside id="chat" class="chat" aria-label="AI growth analyst">
+    <div class="chat-head">
+      <div><b>AI Growth Analyst</b><small id="chat-sub">Answers from live app data · cites what it checked</small></div>
+      <div class="chat-tools">
+        <button class="icon" id="chat-gear" title="Settings">⚙</button>
+        <button class="icon" id="chat-reset" title="New conversation">↺</button>
+        <button class="icon" id="chat-close" title="Close">✕</button>
+      </div>
+    </div>
+    <div id="chat-settings" class="chat-settings" hidden>
+      <p id="chat-backend"></p><p>On the Vercel deployment the analyst uses the server's Gemini key. If none is set, paste your own free key from Google AI Studio here. It stays in this browser.</p>
+      <input id="chat-key" type="password" placeholder="Gemini API key (optional)">
+      <button class="btn" id="chat-keysave">Save</button>
+    </div>
+    <div id="chat-log" class="chat-log"></div>
+    <div class="chips">
+      <button data-ask="Did we hit our attendance target? Give me the gap and the main reason.">Did we hit the target?</button>
+      <button data-ask="Which campaign should we scale and which should we stop? Show the numbers.">Scale vs stop</button>
+      <button data-ask="Where is the biggest bottleneck in Paid Social's funnel?">Paid Social bottleneck</button>
+      <button data-ask="If we move ₹20,000 from Creator Partners to College Partnerships, what happens to attendance?">Move ₹20k</button>
+      <button data-ask="What share of our attendees were women?">A question the data can't answer</button>
+    </div>
+    <form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Ask about campaigns, funnel, budget, tasks…" autocomplete="off"><button class="btn primary">Send</button></form>
+  </aside>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
